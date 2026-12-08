@@ -13,6 +13,10 @@ SENTENCE = (
 
 
 def main():
+    # The gate allows 1-280 characters; refuse to emit anything outside it
+    # rather than submit an entry that cannot be judged.
+    if not 1 <= len(SENTENCE) <= 280:
+        raise SystemExit("sentence outside the 1-280 character gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(SENTENCE + "\n")
